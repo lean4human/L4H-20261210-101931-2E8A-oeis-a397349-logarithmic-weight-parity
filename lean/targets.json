@@ -24,6 +24,30 @@
           "value": "这一猜想确定了该隐式定义数列每一项的奇偶性。若猜想成立，奇数项的下标恰为 1、2、4、8 以及之后的所有二的幂。"
         }
       },
+      "review": {
+        "boundary_cases": "Index one has a(1) = b(1) = 1 and satisfies the power condition with exponent zero. The recurrence s starts at index two and uses auxiliary zero values at zero and one. The conjecture begins at index one.",
+        "correspondence": {
+          "conclusion": "The target states that the integer coefficient at every positive index is odd if and only if that index is two to some natural exponent, including exponent zero.",
+          "correspondence": "Writing L for the series on the left, differentiate L = log E and compare coefficients of xE′ = ExL′ to obtain the recurrence. Conversely, the recurrence gives that differential identity in all degrees. Since E has constant coefficient one, divide by E and cancel x, then recover L = log E from the zero constants over the rationals.",
+          "definitions": "Let E be the argument of the formal logarithm, let b(n) be its degree-n coefficient, and let s(n) for n at least two be the convolution over the positive indices less than n. Lean defines s by strong recursion and a by its initial value and integer weight.",
+          "hypotheses": "The defining series identity is over the rationals. The target fixes its unique integer coefficient sequence and assumes exactly that the natural index n is at least one.",
+          "reviewer": "site-review-6Fl-fIbwyFBeDCVBDqhjQAOVQ3gcp5w15DAJgp0xsrk",
+          "scope": "This review covers the whole first COMMENTS conjecture on oddness, including both implications and index one. The second COMMENTS conjecture concerns a different property of the same sequence, alternation modulo three.",
+          "source_statement": "In OEIS A397349, NAME and FORMULA (1) define the sequence, OFFSET starts at one, and the first COMMENTS item asks whether its odd coefficients occur exactly at powers of two."
+        },
+        "dependencies": "The recurrence uses Mathlib’s natural strong recursion, finite sums and integer arithmetic. The later citation uses the pinned TrureTuring theorem. The equivalence with the formal logarithm is established here by a mathematical argument over the rationals.",
+        "domains": "Indices and the power exponent are natural numbers subject to the stated lower bound for the index. Coefficients are integers. Formal differentiation takes place over ℚ[[x]].",
+        "evidence": {
+          "audit_sha256": "3d4a0b4e4eadc1935161134789b610b9117f0bf77321c9f6dd7f3eb5073a1626",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6fc87c940ecdcfa03231b7b5675ba03e8507a2c411b8f36112ea852d6193ced2"
+        },
+        "nonvacuity": "The value a(1) = 1 starts a finite convolution recursion, so the coefficients exist at every positive index. The power predicate includes n = 1 and excludes n = 3, and the target applies at both indices.",
+        "preparer": "site-publication-ef1d5aeb3c4dd9de4db4d8a9ed12e7bb75f8ceb7",
+        "reviewer": "site-review-6Fl-fIbwyFBeDCVBDqhjQAOVQ3gcp5w15DAJgp0xsrk",
+        "source_sha256": "f84adc57d0677301a5695f0fb95f8d38d882827f0a0952ded3608289a284754b",
+        "target_digest": "fe113073a08ea5328ce1b0e2097a784df8e75fe98463646bcf6ef2d479802a46"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "ef1d5aeb3c4dd9de4db4d8a9ed12e7bb75f8ceb7",
         "sha256": "f84adc57d0677301a5695f0fb95f8d38d882827f0a0952ded3608289a284754b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fe113073a08ea5328ce1b0e2097a784df8e75fe98463646bcf6ef2d479802a46"
     }
   }

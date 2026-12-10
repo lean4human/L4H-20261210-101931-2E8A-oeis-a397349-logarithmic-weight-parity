@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(a(n))_{n\\ge 1}$ be the integer sequence defined by the formal logarithmic generating function\n\n$$\n\\sum_{n\\ge 1}\\frac{a(n)}{n}x^n=\\log\\!\\left(1+x+\\sum_{n\\ge 2}\\frac{3n}{3n^2-1}a(n)x^n\\right).\n$$",
+      "id": "logarithmic-definition",
+      "lean_fragment": "noncomputable def a397349ParityS : ℕ → ℤ := fun n => Nat.strongRecOn n (fun n rec =>\n  if n ≤ 1 then 0 else\n    Finset.sum (Finset.range (n - 1)) (fun j =>\n      (if _h : j + 1 < n then\n        (if j + 1 = 1 then 1 else (3 * (j + 1 : ℤ)^2 - 1) * rec (j + 1) (by omega)) *\n        (if n - (j + 1) ≤ 1 then 1 else 3 * (n - (j + 1) : ℤ) * rec (n - (j + 1)) (by omega))\n       else 0))\n  )\n  termination_by n => n\n\n/-- The A397349 coefficients, with the first coefficient equal to one. -/\nnoncomputable def a397349ParityA (n : ℕ) : ℤ := if n = 1 then 1 else (3 * (n : ℤ)^2 - 1) * a397349ParityS n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The identity is in $\\mathbb Q[[x]]$. The linear term gives $a(1)=1$. Write $E(x)$ for the series inside the logarithm and $b(n)=[x^n]E(x)$. Then $b(1)=1$.",
+      "id": "first-coefficient",
+      "lean_fragment": "        (if j + 1 = 1 then 1 else (3 * (j + 1 : ℤ)^2 - 1) * rec (j + 1) (by omega)) *\n        (if n - (j + 1) ≤ 1 then 1 else 3 * (n - (j + 1) : ℤ) * rec (n - (j + 1)) (by omega))\n       else 0))\n  )\n  termination_by n => n\n\n/-- The A397349 coefficients, with the first coefficient equal to one. -/\nnoncomputable def a397349ParityA (n : ℕ) : ℤ := if n = 1 then 1 else (3 * (n : ℤ)^2 - 1) * a397349ParityS n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Comparing coefficients in $xE'(x)=E(x)\\sum_{n\\ge 1}a(n)x^n$ gives the following equivalent integer recurrence for $n\\ge 2$.\n\n$$\ns(n)=\\sum_{i=1}^{n-1}a(i)b(n-i),\\qquad a(n)=(3n^2-1)s(n),\\qquad b(n)=3n\\,s(n).\n$$",
+      "id": "convolution-and-weights",
+      "lean_fragment": "noncomputable def a397349ParityS : ℕ → ℤ := fun n => Nat.strongRecOn n (fun n rec =>\n  if n ≤ 1 then 0 else\n    Finset.sum (Finset.range (n - 1)) (fun j =>\n      (if _h : j + 1 < n then\n        (if j + 1 = 1 then 1 else (3 * (j + 1 : ℤ)^2 - 1) * rec (j + 1) (by omega)) *\n        (if n - (j + 1) ≤ 1 then 1 else 3 * (n - (j + 1) : ℤ) * rec (n - (j + 1)) (by omega))\n       else 0))\n  )\n  termination_by n => n\n\n/-- The A397349 coefficients, with the first coefficient equal to one. -/\nnoncomputable def a397349ParityA (n : ℕ) : ℤ := if n = 1 then 1 else (3 * (n : ℤ)^2 - 1) * a397349ParityS n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each index in the sum is positive and smaller than $n$. The Lean statement uses this recurrence with auxiliary initial values $s(0)=s(1)=0$.",
+      "id": "recursion-boundaries",
+      "lean_fragment": "noncomputable def a397349ParityS : ℕ → ℤ := fun n => Nat.strongRecOn n (fun n rec =>\n  if n ≤ 1 then 0 else\n    Finset.sum (Finset.range (n - 1)) (fun j =>\n      (if _h : j + 1 < n then\n        (if j + 1 = 1 then 1 else (3 * (j + 1 : ℤ)^2 - 1) * rec (j + 1) (by omega)) *\n        (if n - (j + 1) ≤ 1 then 1 else 3 * (n - (j + 1) : ℤ) * rec (n - (j + 1)) (by omega))\n       else 0))\n  )\n  termination_by n => n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that for every integer $n\\ge 1$, $a(n)$ is odd if and only if $n=2^k$ for some integer $k\\ge 0$.",
+      "id": "oddness-equivalence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → (Odd (a397349ParityA n) ↔ ∃ k : ℕ, n = 2 ^ k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ef1d5aeb3c4dd9de4db4d8a9ed12e7bb75f8ceb7",
+  "reading": {
+    "en": {
+      "contribution": "The target uses a triangular integer recurrence. Coefficient comparison and recovery of the logarithm over the rationals identify its positive coefficients with the sequence in the OEIS entry.",
+      "credit": "The OEIS entry credits Paul D. Hanna and gives the date June 27, 2026. TrureTuring’s parity_conjecture_holds at 1161e97e2525bf5f234321685d4420c8c52f30a4 is the subsequent formal proof for the integer recurrence.",
+      "motivation": "A397349 specifies its coefficients through a formal logarithm. Hanna’s conjecture asks for the exact set of positive indices at which the resulting coefficients are odd.",
+      "statement": "Let $(a(n))_{n\\ge 1}$ be the integer sequence defined by the formal logarithmic generating function\n\n$$\n\\sum_{n\\ge 1}\\frac{a(n)}{n}x^n=\\log\\!\\left(1+x+\\sum_{n\\ge 2}\\frac{3n}{3n^2-1}a(n)x^n\\right).\n$$\n\nProve or disprove that for every integer $n\\ge 1$, $a(n)$ is odd if and only if $n=2^k$ for some integer $k\\ge 0$.",
+      "title": "Hanna’s parity conjecture for the OEIS A397349 logarithmic-weight sequence"
+    },
+    "zh": {
+      "contribution": "Lean 目标以三角整数递推定义系数。在有理系数形式幂级数环中比较系数，并由导数和常数项恢复对数恒等式，可确认递推和原条目的正下标系数一致。",
+      "credit": "OEIS 条目署名 Paul D. Hanna，日期为 2026 年 6 月 27 日。TrureTuring 在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 中的 parity_conjecture_holds 是该整数递推的后续形式化证明。",
+      "motivation": "OEIS A397349 以形式对数确定数列系数。汉纳的猜想要求刻画全部奇数项的正整数下标。",
+      "statement": "设 $(a(n))_{n\\ge 1}$ 为下列形式对数生成函数所确定的整数数列\n\n$$\n\\sum_{n\\ge 1}\\frac{a(n)}{n}x^n=\\log\\!\\left(1+x+\\sum_{n\\ge 2}\\frac{3n}{3n^2-1}a(n)x^n\\right).\n$$\n\n证明或否证下述猜想。对每个整数 $n\\ge 1$，$a(n)$ 是奇数，当且仅当存在整数 $k\\ge 0$ 使得 $n=2^k$。",
+      "title": "汉纳的 OEIS A397349 对数加权数列奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-101931-2E8A-oeis-a397349-logarithmic-weight-parity",
+  "review_scope": {
+    "boundary_cases": "Index one has a(1) = b(1) = 1 and satisfies the power condition with exponent zero. The recurrence s starts at index two and uses auxiliary zero values at zero and one. The conjecture begins at index one.",
+    "correspondence": {
+      "conclusion": "The target states that the integer coefficient at every positive index is odd if and only if that index is two to some natural exponent, including exponent zero.",
+      "correspondence": "Writing L for the series on the left, differentiate L = log E and compare coefficients of xE′ = ExL′ to obtain the recurrence. Conversely, the recurrence gives that differential identity in all degrees. Since E has constant coefficient one, divide by E and cancel x, then recover L = log E from the zero constants over the rationals.",
+      "definitions": "Let E be the argument of the formal logarithm, let b(n) be its degree-n coefficient, and let s(n) for n at least two be the convolution over the positive indices less than n. Lean defines s by strong recursion and a by its initial value and integer weight.",
+      "hypotheses": "The defining series identity is over the rationals. The target fixes its unique integer coefficient sequence and assumes exactly that the natural index n is at least one.",
+      "reviewer": "site-review-6Fl-fIbwyFBeDCVBDqhjQAOVQ3gcp5w15DAJgp0xsrk",
+      "scope": "This review covers the whole first COMMENTS conjecture on oddness, including both implications and index one. The second COMMENTS conjecture concerns a different property of the same sequence, alternation modulo three.",
+      "source_statement": "In OEIS A397349, NAME and FORMULA (1) define the sequence, OFFSET starts at one, and the first COMMENTS item asks whether its odd coefficients occur exactly at powers of two."
+    },
+    "dependencies": "The recurrence uses Mathlib’s natural strong recursion, finite sums and integer arithmetic. The later citation uses the pinned TrureTuring theorem. The equivalence with the formal logarithm is established here by a mathematical argument over the rationals.",
+    "domains": "Indices and the power exponent are natural numbers subject to the stated lower bound for the index. Coefficients are integers. Formal differentiation takes place over ℚ[[x]].",
+    "nonvacuity": "The value a(1) = 1 starts a finite convolution recursion, so the coefficients exist at every positive index. The power predicate includes n = 1 and excludes n = 3, and the target applies at both indices.",
+    "preparer": "site-publication-ef1d5aeb3c4dd9de4db4d8a9ed12e7bb75f8ceb7",
+    "reviewer": "site-review-6Fl-fIbwyFBeDCVBDqhjQAOVQ3gcp5w15DAJgp0xsrk",
+    "source_sha256": "f84adc57d0677301a5695f0fb95f8d38d882827f0a0952ded3608289a284754b",
+    "target_digest": "fe113073a08ea5328ce1b0e2097a784df8e75fe98463646bcf6ef2d479802a46"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "The first item under COMMENTS in A397349 reads “Conjecture: a(n) is odd iff n is a power of 2.” The sequence is defined in NAME and FORMULA (1), and OFFSET gives the first index 1.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the parity conjecture in OEIS A397349. At commit 1161e97e2525bf5f234321685d4420c8c52f30a4, TrureTuring proves both directions for the integer recurrence in LogarithmicWeightBinaryParity.parity_conjecture_holds. The Lean target uses that recurrence. Its equivalence to the original generating-function definition follows by formal differentiation and coefficient comparison over the rationals.",
+    "revision": "ef1d5aeb3c4dd9de4db4d8a9ed12e7bb75f8ceb7",
+    "sha256": "f84adc57d0677301a5695f0fb95f8d38d882827f0a0952ded3608289a284754b"
+  },
+  "source_digest": "f84adc57d0677301a5695f0fb95f8d38d882827f0a0952ded3608289a284754b",
+  "sources": {
+    "README.md": {
+      "sha256": "f84adc57d0677301a5695f0fb95f8d38d882827f0a0952ded3608289a284754b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The integer convolution from the defining logarithmic generating function. -/\nnoncomputable def a397349ParityS : ℕ → ℤ := fun n => Nat.strongRecOn n (fun n rec =>\n  if n ≤ 1 then 0 else\n    Finset.sum (Finset.range (n - 1)) (fun j =>\n      (if _h : j + 1 < n then\n        (if j + 1 = 1 then 1 else (3 * (j + 1 : ℤ)^2 - 1) * rec (j + 1) (by omega)) *\n        (if n - (j + 1) ≤ 1 then 1 else 3 * (n - (j + 1) : ℤ) * rec (n - (j + 1)) (by omega))\n       else 0))\n  )\n  termination_by n => n\n\n/-- The A397349 coefficients, with the first coefficient equal to one. -/\nnoncomputable def a397349ParityA (n : ℕ) : ℤ := if n = 1 then 1 else (3 * (n : ℤ)^2 - 1) * a397349ParityS n\n\n/-- OEIS A397349, first conjecture in COMMENTS, for every positive index. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → (Odd (a397349ParityA n) ↔ ∃ k : ℕ, n = 2 ^ k)\n",
+    "state": "preparing",
+    "target_digest": "fe113073a08ea5328ce1b0e2097a784df8e75fe98463646bcf6ef2d479802a46"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "L and log E have constant coefficient zero, and the initial 1 + x in E fixes its first coefficient at one. The weighted term first occurs at n = 2.",
+      "clause": "logarithmic-definition",
+      "conclusion": "With E defined by the recurrence, xE′ = ExL′ holds coefficientwise. Cancel x, divide by the unit E and use the two zero constants to recover L = log E in characteristic zero.",
+      "definitions": "NAME and FORMULA (1) use the weight 3n/(3n²−1). For n at least two the manuscript writes a(n) = (3n²−1)s(n) and b(n) = 3ns(n), so b(n) has exactly the specified weight times a(n).",
+      "dependencies": "The correspondence uses the formal derivative of the logarithm for a series with constant term one, coefficient multiplication and injectivity of differentiation on rational series of zero constant term.",
+      "hypotheses": "The identity is in ℚ[[x]], where all positive integers and 3n²−1 for n at least two are nonzero scalars. E has constant coefficient one, so its formal logarithm is defined.",
+      "nonvacuity": "Starting with a(1) = b(1) = 1, the convolution determines each later pair uniquely using earlier integer coefficients. This supplies a sequence satisfying the formal identity.",
+      "quantifiers": "The series L has coefficients a(n)/n for every positive n. The weighted terms in E begin at degree two after the initial 1 + x.",
+      "scope_and_credit": "The logarithmic specification is attributed to Paul D. Hanna’s OEIS A397349. The pinned upstream theorem proves oddness for the integer recurrence, and the equivalence of definitions is justified at the manuscript level.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant b(0) = 1 from E gives the separate a(n) term in the full product coefficient. The recurrence convolution contains only positive indices.",
+      "clause": "first-coefficient",
+      "conclusion": "The linear coefficient of log E is one, hence a(1) equals b(1) equals one, in agreement with FORMULA (3) for the initial a coefficient.",
+      "definitions": "E is the argument of the logarithm and b(n) is the coefficient of x to the power n in E. Lean returns one for a(1) and uses one in the convolution when the second factor has index one.",
+      "dependencies": "The degree-one formula follows from log(1 + u) having the same linear coefficient as u when u has zero constant coefficient.",
+      "hypotheses": "The explicit 1 + x and the degree-two lower bound on the weighted sum fix the constant and linear coefficients of E before any later coefficient is computed.",
+      "nonvacuity": "At n = 2 the positive-index convolution has its single term a(1)b(1) = 1, so the specified degree-one values supply the first recursive step.",
+      "quantifiers": "The two initial equalities specialize the coefficient definitions at degree one. The weighted rules apply for every n at least two.",
+      "scope_and_credit": "The unity of the first coefficient comes from the OEIS defining formula and agrees with the separate first-coefficient branches in the pinned recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In the first recursive step, n = 2 only permits i = 1. The guarded Lean term also covers the end cases i = 1 and n−i = 1 by the initial coefficient rules.",
+      "clause": "convolution-and-weights",
+      "conclusion": "Taking this difference as s(n) gives the positive-index convolution, a(n) = (3n²−1)s(n) and b(n) = 3ns(n). Conversely these two weighted formulas give n b(n) = a(n) + s(n).",
+      "definitions": "The Lean sum takes j in Finset.range (n − 1) and sets i = j + 1. Its weights are 3i²−1 and 3(n−i) in the respective indices above one, with the degree-one factors equal to one.",
+      "dependencies": "This step uses the formal chain rule for the logarithm, coefficient multiplication, elementary rational arithmetic, and the exact strong-recursion body in Target.lean.",
+      "hypotheses": "For every n at least two, the coefficient equation is n b(n) = a(n) + Σ a(i)b(n−i), using b(0) = 1. Substituting the source weight gives n b(n) − a(n) = a(n)/(3n²−1).",
+      "nonvacuity": "Both factors use smaller indices for every summand. Their initial integer values and the integer multipliers therefore determine unique integer outputs at all later indices.",
+      "quantifiers": "For each n at least two, the convolution uses exactly i from one through n−1. Its second factor then uses precisely n−i.",
+      "scope_and_credit": "The recurrence implements the weights and coefficients of the A397349 identity. TrureTuring’s pinned LogarithmicWeightCatalanParity module supplies the same integer definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The branch for n ≤ 1 is taken at exactly zero and one. Neither base value displaces a(1) = b(1) = 1, and no recursive summand uses index zero.",
+      "clause": "recursion-boundaries",
+      "conclusion": "The frozen Lean code computes the manuscript’s integer sum at every n at least two and uses the declared auxiliary base values at zero and one.",
+      "definitions": "The branch n ≤ 1 sets s(0) and s(1) to zero. The degree-one values of the two factors are introduced by their respective separate branches.",
+      "dependencies": "The correspondence uses the range bounds and Nat.strongRecOn. The guards and branch inequalities ensure that each recursive subindex is below the outer index.",
+      "hypotheses": "The range bound forces j + 1 < n, so its guard is satisfied and natural subtraction yields a positive second index. This justifies both strong-recursion calls whenever their branches use them.",
+      "nonvacuity": "For n = 2 the range contains j = 0 and both factors take their degree-one values. The same positive bounds ensure that every subsequent sum is well defined.",
+      "quantifiers": "For each n at least two and each j in the finite range, j + 1 and n − (j + 1) lie between one and n−1.",
+      "scope_and_credit": "The auxiliary base values are part of the pinned Lean recurrence. OFFSET and FORMULA (1) give the positive source range, and FORMULA (3) confirms the separate a(1) value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one is covered since a(1) = 1 and 1 = 2^0. Index zero lies outside the source domain under OFFSET and outside the frozen target’s lower bound.",
+      "clause": "oddness-equivalence",
+      "conclusion": "The source iff is represented by ↔, giving oddness implies a power of two and every power-of-two index gives oddness.",
+      "definitions": "Odd applies to the integer a397349ParityA n. The right-hand side n = 2 ^ k is the ordinary natural power-of-two condition with base two.",
+      "dependencies": "The fixed TrureTuring theorem parity_conjecture_holds proves the same equivalence for every natural index of the same recurrence. Its instance at each positive index gives the required proof direction.",
+      "hypotheses": "The target fixes the recurrence sequence and requires only 1 ≤ n. The original generating function determines those same coefficients by the stated correspondence.",
+      "nonvacuity": "The target applies at n = 1, where the existential has exponent zero. It also applies at positive indices outside the powers of two, for example n = 3.",
+      "quantifiers": "The source starts at index one. The binder ∀ n : ℕ with 1 ≤ n covers every positive index, and ∃ k : ℕ covers every nonnegative integer exponent.",
+      "scope_and_credit": "COMMENTS item one gives Hanna’s oddness conjecture. The later proof at the pinned TrureTuring revision covers this target. COMMENTS item two has a separate modulo-three conclusion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6fc87c940ecdcfa03231b7b5675ba03e8507a2c411b8f36112ea852d6193ced2",
+  "repository": "lean4human/L4H-20261210-101931-2E8A-oeis-a397349-logarithmic-weight-parity",
+  "reviewer_operation": "site-review-6Fl-fIbwyFBeDCVBDqhjQAOVQ3gcp5w15DAJgp0xsrk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The A397349 snapshot gives the sequence in NAME and FORMULA (1), its first index in OFFSET, and the whole oddness question in COMMENTS item one. The frozen manuscript reproduces these data and explains the equivalent integer recurrence. Comparing coefficients gives that recurrence from the logarithm, and triangularity gives its unique integer coefficients. Conversely its coefficients give the differential identity in every degree, and over the rationals the zero constant recovers the logarithm. The Lean target covers every positive n and both implications, and allows k = 0. Both decoded translations express the same conditions. COMMENTS item two poses the independent modulo-three alternation conjecture at a separate source coordinate.",
+  "source_digest": "f84adc57d0677301a5695f0fb95f8d38d882827f0a0952ded3608289a284754b",
+  "target_id": "proposition"
+}
